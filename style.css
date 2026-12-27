@@ -1,0 +1,221 @@
+@font-face {
+  font-family: Wonderful;
+  src: url("assets/WonderfulChristmas_PERSONAL_USE_ONLY.otf") format("opentype");
+  font-display: swap;
+}
+:root {
+  --green: #233022;
+  --red: #7d1a19;
+  --cream: #fef6e1;
+}
+body {
+  background: var(--cream);
+  color: #191916;
+  font:
+    1.2rem/1.45 Georgia,
+    serif;
+}
+header,
+.hero {
+  background: var(--green);
+  color: var(--cream);
+}
+h1,
+h2,
+h3,
+.hero .btn {
+  font-family: Wonderful, Georgia, serif;
+  font-weight: 400;
+}
+h1,
+h2 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+h1 span {
+  color: #d54849;
+}
+h2,
+a {
+  color: var(--red);
+}
+.hero {
+  margin: 3rem 0 4rem;
+}
+.hero h2 {
+  color: #fdb813;
+}
+.hero p {
+  font-size: clamp(1.0625rem, 1.7vw, 1.45rem);
+  text-align: justify;
+  margin-bottom: 2rem;
+}
+.hero img {
+  min-height: 100%;
+}
+.btn {
+  --bs-btn-bg: var(--red);
+  --bs-btn-color: var(--cream);
+  --bs-btn-hover-bg: #581211;
+  --bs-btn-hover-color: white;
+  font-size: 1.15rem;
+}
+.hero .btn {
+  font-size: 2.3rem;
+}
+.form-control,
+.form-select {
+  background-color: var(--cream);
+  border: 2px solid var(--green);
+  font:
+    1.1rem/1.6 system-ui,
+    sans-serif;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 0.2rem #7d1a1925;
+}
+#entries input {
+  flex: 1 1 16rem;
+  background-image: url(assets/search-icon.png);
+  background-repeat: no-repeat;
+  background-position: 1rem center;
+  padding-left: 3rem;
+}
+#entries select {
+  width: auto;
+  flex: 1 0 8rem;
+  max-width: 12rem;
+  border-color: var(--red);
+  color: var(--red);
+  text-align: center;
+}
+.editor {
+  width: min(800px, 94vw);
+  max-height: 90dvh;
+  margin: auto;
+  background: var(--cream);
+  color: inherit;
+  border: 2px solid var(--green);
+}
+.editor::backdrop {
+  background: rgba(15, 25, 15, 0.65);
+}
+body:has(.editor[open]) {
+  overflow: hidden;
+}
+.editor .cancel {
+  background: none;
+  border: 0;
+  color: var(--red);
+  text-decoration: underline;
+}
+article {
+  --ink: var(--green);
+  border: 3px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+h3 {
+  color: var(--ink);
+  font-size: 2.25rem;
+}
+article p {
+  font-size: 1rem;
+  white-space: pre-wrap;
+}
+article small {
+  font-size: 0.95rem;
+}
+@media (min-width: 768px) {
+  :is(.col-md-6:nth-child(4n + 2), .col-md-6:nth-child(4n + 3)) article {
+    --ink: var(--red);
+  }
+}
+@media (max-width: 767px) {
+  .col-md-6:nth-child(even) article {
+    --ink: var(--red);
+  }
+  .hero {
+    margin: 1.5rem 0 2rem;
+  }
+  .hero img {
+    height: 14rem;
+    min-height: 0;
+  }
+  header img {
+    width: 45px;
+  }
+}
+footer {
+  background: var(--red);
+  color: var(--cream);
+  margin-top: 4rem;
+}
+footer h2 {
+  color: inherit;
+}
+footer img {
+  width: min(100%, 655px);
+}
+.tag {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 0 0.8rem;
+  font-size: 1rem;
+  background: #d8c8e4;
+  margin-right: 4px;
+}
+.tag.Family {
+  background: #e6baba;
+  color: #801c1c;
+}
+.tag.Food {
+  background: #ebd4ae;
+  color: #79501f;
+}
+.tag.Travel {
+  background: #c1cdd9;
+  color: #344b61;
+}
+.tag.Rest {
+  background: #cfd9bd;
+  color: #34482b;
+}
+.tag.Events {
+  background: #d9c8e3;
+  color: #624477;
+}
+.tag.Activities {
+  background: #e6c4a9;
+  color: #854b2d;
+}
+.tag.Happy {
+  background: #ebd9a0;
+  color: #70551d;
+}
+.tag.Relaxed {
+  background: #ccdcca;
+  color: #39543a;
+}
+.tag.Grateful {
+  background: #e7c5bb;
+  color: #804e40;
+}
+.tag.Furious {
+  background: #e4b5ae;
+  color: #8b2525;
+}
+.tag.Excited {
+  background: #f2d0a5;
+  color: #8a5120;
+}
+.tag.Gloomy {
+  background: #ced0d8;
+  color: #4c5264;
+}
+.editor select:invalid {
+  color: #666;
+}
+.editor select option {
+  color: #191916;
+}

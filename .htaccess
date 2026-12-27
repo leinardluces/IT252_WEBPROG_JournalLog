@@ -1,0 +1,3 @@
+<FilesMatch "^journal\.json(\.(tmp|lock))?$">
+    Require all denied
+</FilesMatch>
