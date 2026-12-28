@@ -50,9 +50,6 @@ if ($post) {
 $entries = [];
 $save = $post && !$errors;
 try {
-    // Keep the entire read-modify-write sequence under one lock.
-    $lock = @fopen($dataFile . '.lock', 'c');
-    if (!$lock || !flock($lock, $save ? LOCK_EX : LOCK_SH)) throw new RuntimeException();
     $entries = loadEntries($dataFile);
     if ($save) {
         $updated = $entries;
@@ -65,8 +62,6 @@ try {
     }
 } catch (Exception $e) {
     $errors[] = 'Could not access journal.json. Check its contents and folder permissions. Nothing was saved.';
-} finally {
-    if (is_resource($lock)) fclose($lock);
 }
 if ($post && !$errors) {
     header('Location: index.php#entries', true, 303);
